@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Spreading Truth Weekly Posting Cadence: content schedule, Shopify design targets, YouTube publishing, and ad workflow."
+    />
+    <title>Spreading Truth Weekly Content Cadence</title>
+    <style>
+      :root {
+        --bg: #f7f1e6;
+        --bg-soft: #efe6d7;
+        --surface: #fffaf0;
+        --surface-2: #f3e9d7;
+        --text: #1f2630;
+        --text-muted: #4f5b6e;
+        --accent: #b88239;
+        --accent-soft: rgba(184, 130, 57, 0.18);
+        --border: rgba(31, 38, 48, 0.15);
+        --shadow: 0 18px 40px rgba(41, 36, 29, 0.14);
+        --radius: 16px;
+        --radius-sm: 12px;
+        --maxw: 1120px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Trebuchet MS", "Gill Sans", sans-serif;
+        background:
+          radial-gradient(circle at 10% 0%, rgba(184, 130, 57, 0.12), transparent 35%),
+          radial-gradient(circle at 92% 12%, rgba(120, 94, 54, 0.1), transparent 32%),
+          linear-gradient(180deg, #f8f2e8 0%, #f7f1e6 55%, #efe6d7 100%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        width: min(92%, var(--maxw));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 3.75rem 0;
+      }
+
+      .section-title {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: 0.01em;
+      }
+
+      .section-copy {
+        margin: 0;
+        color: var(--text-muted);
+        max-width: 72ch;
+      }
+
+      .hero {
+        min-height: 78vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 4rem 0 3rem;
+      }
+
+      .hero-wrap {
+        width: min(90%, 900px);
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) + 6px);
+        background: linear-gradient(145deg, rgba(255, 253, 247, 0.94), rgba(246, 236, 220, 0.94));
+        box-shadow: var(--shadow);
+        padding: clamp(2rem, 5vw, 3.25rem);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        line-height: 1.15;
+      }
+
+      .hero p {
+        margin: 1rem auto 0;
+        max-width: 65ch;
+        color: var(--text-muted);
+      }
+
+      .cta-row {
+        margin-top: 2rem;
+      }
+
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #c79549 0%, #e8c27d 100%);
+        color: #16120a;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        padding: 0.85rem 1.5rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(211, 168, 91, 0.28);
+        filter: brightness(1.02);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid #111;
+        outline-offset: 2px;
+      }
+
+      .card-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .weekly-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .card {
+        background: linear-gradient(180deg, var(--surface), var(--surface-2));
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 1.1rem;
+        transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(184, 130, 57, 0.45);
+        box-shadow: 0 14px 26px rgba(86, 70, 43, 0.16);
+      }
+
+      .day {
+        margin: 0;
+        font-size: 1.02rem;
+      }
+
+      .card h3 {
+        margin: 0.4rem 0;
+        font-size: 1rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      .panel {
+        margin-top: 1.25rem;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: clamp(1.15rem, 2.2vw, 1.75rem);
+      }
+
+      .list {
+        margin: 1rem 0 0;
+        padding-left: 1.2rem;
+        color: var(--text-muted);
+      }
+
+      .list li + li {
+        margin-top: 0.45rem;
+      }
+
+      .stats {
+        margin-top: 1.3rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .stat {
+        background: rgba(255, 255, 255, 0.58);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.8rem 0.9rem;
+      }
+
+      .stat-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .stat h3 {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      .stat span {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .bar {
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(31, 38, 48, 0.14);
+        overflow: hidden;
+      }
+
+      .bar i {
+        display: block;
+        height: 100%;
+        width: var(--value);
+        background: linear-gradient(90deg, #bb8a3e, #e8c27d);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .workflow {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0 0;
+      }
+
+      .workflow li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.62rem 0;
+        border-bottom: 1px solid rgba(31, 38, 48, 0.1);
+      }
+
+      .workflow li:last-child {
+        border-bottom: 0;
+      }
+
+      .check {
+        width: 1.1rem;
+        height: 1.1rem;
+        border-radius: 4px;
+        border: 1.5px solid rgba(184, 130, 57, 0.75);
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+      }
+
+      .calendar-wrap {
+        margin-top: 1.25rem;
+      }
+
+      .calendar-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.9rem;
+      }
+
+      .calendar-head h3 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      .calendar-legend {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      .weekday,
+      .day-cell {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 0.55rem;
+      }
+
+      .weekday {
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 700;
+        color: #324053;
+      }
+
+      .day-cell {
+        min-height: 102px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.42rem;
+      }
+
+      .day-cell.muted {
+        opacity: 0.44;
+      }
+
+      .day-number {
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
+      .day-task {
+        margin-top: auto;
+        font-size: 0.76rem;
+        line-height: 1.35;
+        color: #39465a;
+        background: rgba(184, 130, 57, 0.16);
+        border: 1px solid rgba(184, 130, 57, 0.4);
+        border-radius: 8px;
+        padding: 0.25rem 0.38rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 1.5rem;
+        padding: 1.25rem 0 2rem;
+        text-align: center;
+        color: var(--text-muted);
+      }
+
+      @media (max-width: 1024px) {
+        .weekly-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .section {
+          padding: 3rem 0;
+        }
+
+        .hero {
+          min-height: 68vh;
+          padding-top: 2.5rem;
+        }
+
+        .weekly-grid,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-wrap {
+          width: 94%;
+        }
+
+        .calendar-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .weekday {
+          display: none;
+        }
+
+        .day-cell {
+          min-height: 90px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero" role="banner">
+      <div class="hero-wrap">
+        <span class="eyebrow">Spreading Truth</span>
+        <h1>Spreading Truth Weekly Content Cadence</h1>
+        <p>
+          A repeatable weekly system for Bible teaching, apparel drops, YouTube content,
+          and audience growth.
+        </p>
+        <div class="cta-row">
+          <button class="btn" id="viewSchedule" type="button">View Weekly Schedule</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="weekly-schedule" aria-labelledby="weekly-title">
+        <div class="container">
+          <h2 class="section-title" id="weekly-title">Weekly Schedule</h2>
+          <p class="section-copy">
+            Five focused publishing actions each week to keep Scripture-centered teaching and
+            apparel promotion consistent.
+          </p>
+          <div class="card-grid weekly-grid" role="list" aria-label="Weekly posting cadence cards">
+            <article class="card" role="listitem">
+              <h3 class="day">Monday</h3>
+              <h3>Weekly Bible Quote Graphic</h3>
+              <p>
+                Post a generalized Bible quote graphic featuring the chosen verse for the week.
+              </p>
+            </article>
+            <article class="card" role="listitem">
+              <h3 class="day">Tuesday</h3>
+              <h3>Spreading Truth Verse Video</h3>
+              <p>
+                Post a YouTube video breaking down the weekly chosen verse with teaching,
+                context, and application.
+              </p>
+            </article>
+            <article class="card" role="listitem">
+              <h3 class="day">Wednesday</h3>
+              <h3>Shirt Design Drop + Paid Ad</h3>
+              <p>
+                Post one featured shirt design and run a Meta ad at $15/day to promote the
+                product.
+              </p>
+            </article>
+            <article class="card" role="listitem">
+              <h3 class="day">Thursday</h3>
+              <h3>Chronological Gospels Voiceover Video</h3>
+              <p>
+                Post a YouTube voiceover video teaching through the Gospels in chronological
+                order.
+              </p>
+            </article>
+            <article class="card" role="listitem">
+              <h3 class="day">Friday</h3>
+              <h3>Weekly Review</h3>
+              <p>
+                Post a recap of the week&#39;s verse, lesson, apparel drop, and key takeaways.
+              </p>
+            </article>
+          </div>
+
+          <div class="panel" aria-labelledby="output-title">
+            <h3 id="output-title">Weekly Output Snapshot</h3>
+            <div class="stats">
+              <article class="stat" aria-label="social posts output">
+                <div class="stat-head">
+                  <h3>Social Posts</h3>
+                  <span>5/week</span>
+                </div>
+                <div class="bar" aria-hidden="true"><i style="--value: 100%"></i></div>
+              </article>
+              <article class="stat" aria-label="youtube videos output">
+                <div class="stat-head">
+                  <h3>YouTube Videos</h3>
+                  <span>3/week</span>
+                </div>
+                <div class="bar" aria-hidden="true"><i style="--value: 60%"></i></div>
+              </article>
+              <article class="stat" aria-label="shopify designs output">
+                <div class="stat-head">
+                  <h3>Shopify Designs</h3>
+                  <span>15/week</span>
+                </div>
+                <div class="bar" aria-hidden="true"><i style="--value: 100%"></i></div>
+              </article>
+              <article class="stat" aria-label="meta ad cadence output">
+                <div class="stat-head">
+                  <h3>Apparel Ad</h3>
+                  <span>$15/day</span>
+                </div>
+                <div class="bar" aria-hidden="true"><i style="--value: 30%"></i></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="calendar-title">
+        <div class="container">
+          <h2 class="section-title" id="calendar-title">Monthly Cadence Calendar</h2>
+          <p class="section-copy">
+            A month view to map recurring weekly actions and keep your posting rhythm clear.
+          </p>
+          <article class="panel calendar-wrap" aria-label="Monthly planning calendar">
+            <div class="calendar-head">
+              <h3 id="calendar-month">This Month</h3>
+              <p class="calendar-legend">
+                Monday: Quote | Tuesday: Verse Video | Wednesday: Shirt + Ad | Thursday:
+                Gospel Voiceover | Friday: Review | Sunday: Prep
+              </p>
+            </div>
+            <div class="calendar-grid" id="monthly-grid" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="shopify-title">
+        <div class="container split">
+          <article class="panel">
+            <h2 class="section-title" id="shopify-title">Weekly Shopify Design Target</h2>
+            <p class="section-copy">
+              15 new shirt designs added to the Shopify store every week.
+            </p>
+            <ul class="list">
+              <li>Scripture-based shirts</li>
+              <li>Christian humor shirts</li>
+              <li>Gospel message shirts</li>
+              <li>Faith lifestyle shirts</li>
+              <li>Theology-inspired shirts</li>
+            </ul>
+          </article>
+
+          <article class="panel" aria-labelledby="youtube-title">
+            <h2 class="section-title" id="youtube-title">YouTube Content Output</h2>
+            <p class="section-copy">All videos are published to YouTube.</p>
+            <ul class="list">
+              <li>1 weekly verse teaching video</li>
+              <li>1 chronological Gospel voiceover video</li>
+              <li>1 weekly review video</li>
+            </ul>
+            <p class="section-copy" style="margin-top: 1rem">
+              Optional future expansion: Clip long-form videos into Shorts for additional
+              reach.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="ads-title">
+        <div class="container">
+          <article class="panel">
+            <h2 class="section-title" id="ads-title">Weekly Apparel Ad Cadence</h2>
+            <p class="section-copy">
+              Every Wednesday, launch or refresh a $15/day Meta ad for the featured shirt
+              design.
+            </p>
+            <ul class="list">
+              <li>Product mockup</li>
+              <li>Scripture connection</li>
+              <li>Clear call to action</li>
+              <li>Link to Shopify product page</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="workflow-title">
+        <div class="container">
+          <article class="panel">
+            <h2 class="section-title" id="workflow-title">Sunday Prep Workflow</h2>
+            <ul class="workflow" aria-label="Sunday prep checklist">
+              <li><span class="check" aria-hidden="true"></span><span>Choose weekly verse</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>Create Monday quote graphic</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>Script Tuesday verse video</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>Prepare Wednesday shirt design and mockup</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>Script Thursday Gospel timeline video</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>Draft Friday weekly review</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>Upload 15 new Shopify designs</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>Schedule posts</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">Spreading Truth - Faith. Scripture. Apparel. Media.</div>
+    </footer>
+
+    <script>
+      (function () {
+        var trigger = document.getElementById("viewSchedule");
+        var target = document.getElementById("weekly-schedule");
+        var calendarMonth = document.getElementById("calendar-month");
+        var monthlyGrid = document.getElementById("monthly-grid");
+
+        if (!trigger || !target) {
+          return;
+        }
+
+        trigger.addEventListener("click", function () {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        if (!calendarMonth || !monthlyGrid) {
+          return;
+        }
+
+        var labels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        var tasksByDay = {
+          0: "Sunday Prep Workflow",
+          1: "Bible Quote Graphic",
+          2: "Verse Teaching Video",
+          3: "Shirt Drop + $15/day Ad",
+          4: "Gospel Voiceover Video",
+          5: "Weekly Review Post"
+        };
+
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = now.getMonth();
+        var monthName = now.toLocaleString("en-US", { month: "long" });
+        var firstDay = new Date(year, month, 1).getDay();
+        var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        calendarMonth.textContent = monthName + " " + year;
+
+        labels.forEach(function (day) {
+          var head = document.createElement("div");
+          head.className = "weekday";
+          head.textContent = day;
+          monthlyGrid.appendChild(head);
+        });
+
+        for (var blank = 0; blank < firstDay; blank += 1) {
+          var filler = document.createElement("div");
+          filler.className = "day-cell muted";
+          filler.setAttribute("aria-hidden", "true");
+          monthlyGrid.appendChild(filler);
+        }
+
+        for (var dayNumber = 1; dayNumber <= daysInMonth; dayNumber += 1) {
+          var date = new Date(year, month, dayNumber);
+          var dayIndex = date.getDay();
+          var cell = document.createElement("article");
+          cell.className = "day-cell";
+
+          var number = document.createElement("span");
+          number.className = "day-number";
+          number.textContent = String(dayNumber);
+          cell.appendChild(number);
+
+          if (tasksByDay[dayIndex]) {
+            var task = document.createElement("span");
+            task.className = "day-task";
+            task.textContent = tasksByDay[dayIndex];
+            cell.appendChild(task);
+          }
+
+          monthlyGrid.appendChild(cell);
+        }
+      })();
+    </script>
+  </body>
+</html>
